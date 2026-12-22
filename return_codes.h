@@ -1,0 +1,12 @@
+#ifndef RETURN_CODES_H
+#define RETURN_CODES_H
+
+enum return_code {
+    SUCCESS = 0,
+    ERROR_CANNOT_OPEN_FILE = 1,
+    ERROR_OUT_OF_MEMORY = 2,
+    ERROR_DATA_INVALID = 3,
+    ERROR_PARAMETER_INVALID = 4
+};
+
+#endif

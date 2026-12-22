@@ -18,7 +18,7 @@ const unsigned char chunkPLTE[] = { 'P', 'L', 'T', 'E' };
 const unsigned char chunkIEND[] = { 'I', 'E', 'N', 'D' };
 const unsigned char chunkbKGD[] = { 'b', 'K', 'G', 'D' };
 const unsigned char chunktRNS[] = { 't', 'R', 'N', 'S' };
-const unsigned char pdfSignature[] = { 137, 'P', 'N', 'G', '\r', '\n', '\x1A', '\n' };
+const unsigned char pngSignature[] = { 137, 'P', 'N', 'G', '\r', '\n', '\x1A', '\n' };
 
 struct imgInf
 {
@@ -373,7 +373,7 @@ int main(int argc, char **argv)
 		return ERROR_CANNOT_OPEN_FILE;
 	}
 	unsigned char buffer[8];
-	if (fread(buffer, 1, 8, in) != 8 || !comparison(buffer, pdfSignature, 8))
+	if (fread(buffer, 1, 8, in) != 8 || !comparison(buffer, pngSignature, 8))
 	{
 		fprintf(stderr, "The data is invalid");
 		return ERROR_DATA_INVALID;
